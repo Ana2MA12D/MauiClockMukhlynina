@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiClockMukhlynina.MainPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Мяу"
+             >
+    <ContentPage.Background>
+        <RadialGradientBrush Center="0.5,0.5" Radius="0.8">
+            <GradientStop Color="White" Offset="0.2"/>
+            <GradientStop Color="Gray" Offset="1.0"/>
+        </RadialGradientBrush>
+    </ContentPage.Background>
+
+    <Grid>
+        <AbsoluteLayout x:Name="SpeedometerContainer"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        HeightRequest="300"
+                        WidthRequest="300">
+
+            <Ellipse AbsoluteLayout.LayoutBounds="0.5,0.5,450,450"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Stroke="Gray"
+                     StrokeThickness="30"
+                     StrokeDashArray="0.1, 0.69"
+                     StrokeDashOffset="1" 
+                     >
+            </Ellipse>
+           
+                     
+            <Line AbsoluteLayout.LayoutBounds="1.44,-0.97,200,200"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Stroke="Red"
+                     StrokeThickness="5"
+                     X1="0" Y1="0" X2="0" Y2="50"/>   
+            <Line AbsoluteLayout.LayoutBounds="-0.98,1.47,200,200"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Stroke="Red"
+                     StrokeThickness="5"
+                     X1="50" Y1="0" X2="0" Y2="0"/>
+            <Line AbsoluteLayout.LayoutBounds="3.4,1.46,200,200"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Stroke="Red"
+                     StrokeThickness="5"
+                     X1="50" Y1="0" X2="0" Y2="0"/>
+            <Line AbsoluteLayout.LayoutBounds="1.46,3.4,200,200"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Stroke="Red"
+                     StrokeThickness="5"
+                     X1="0" Y1="0" X2="0" Y2="50"/>
+
+            <BoxView x:Name="Needle"
+                     AbsoluteLayout.LayoutBounds="0.5,-0.5,2,200"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Color="Red"
+                     AnchorX="0.5"
+                     AnchorY="1"/>
+            <Ellipse AbsoluteLayout.LayoutBounds="0.5,0.5,200,100"
+                     AbsoluteLayout.LayoutFlags="PositionProportional"
+                     Fill="White"/>
+        </AbsoluteLayout>
+
+        <VerticalStackLayout Spacing="20" Padding="30" Margin="-62,-17,0,0" VerticalOptions="Center" HorizontalOptions="Center">
+            <Label x:Name="TimeLabel"
+                   Text="00:00:00"
+                   FontSize="48"
+                   HorizontalOptions="Center"
+                   TextColor="Gray"
+                   FontAttributes="None"
+                   BackgroundColor="Transparent"
+                   FontFamily="RacingSansRegular"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
