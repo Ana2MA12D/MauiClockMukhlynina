@@ -12,7 +12,7 @@
         {
             UpdateClock();
 
-            Dispatcher.StartTimer(TimeSpan.FromSeconds(0.1), () => 
+            Dispatcher.StartTimer(TimeSpan.FromSeconds(0.02), () => 
             {
                 UpdateClock();
                 return true;
@@ -31,10 +31,10 @@
         {
             double seconds = time.Second;
 
-            double milliseconds = time.Millisecond / 1000.0;
+            double milliseconds = time.Millisecond / 1000.0;//милисек в доли секунды
             double totalSeconds = seconds + milliseconds;
 
-            double angle = (totalSeconds / 60.0) * 360.0;
+            double angle = (totalSeconds / 60.0) * 360.0;//расчет угла поворота стрелки
 
             Needle.Rotation = angle;
         }
